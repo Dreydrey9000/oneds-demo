@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
+/*
+ * One Design System 3.4 — token translation
+ * Source: spline.one/one (Figma kit, reverse-engineered from screenshots)
+ * Font: Inter (kit spec)
+ * Grid: 4pt base
+ * Theme: Light + Dark via CSS Variables
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* surfaces */
+  --background: 255 255 255;        /* #ffffff */
+  --surface: 250 250 250;           /* subtle panel */
+  --surface-2: 244 244 245;         /* hover/active */
+  --border: 228 228 231;            /* hairline */
+  --border-strong: 212 212 216;
+
+  /* foreground */
+  --foreground: 9 9 11;             /* near-black */
+  --fg-muted: 82 82 91;             /* labels */
+  --fg-subtle: 113 113 122;         /* secondary */
+  --fg-faint: 161 161 170;          /* placeholders */
+
+  /* accent (kit uses a neutral blue) */
+  --accent: 37 99 235;              /* #2563eb */
+  --accent-fg: 255 255 255;
+  --accent-bg: 239 246 255;
+
+  /* state */
+  --success: 22 163 74;
+  --warning: 202 138 4;
+  --danger: 220 38 38;
+}
+
+[data-theme="dark"] {
+  --background: 9 9 11;
+  --surface: 24 24 27;
+  --surface-2: 39 39 42;
+  --border: 39 39 42;
+  --border-strong: 63 63 70;
+
+  --foreground: 250 250 250;
+  --fg-muted: 161 161 170;
+  --fg-subtle: 113 113 122;
+  --fg-faint: 82 82 91;
+
+  --accent: 96 165 250;
+  --accent-fg: 9 9 11;
+  --accent-bg: 30 41 59;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: rgb(var(--background));
+  --color-surface: rgb(var(--surface));
+  --color-surface-2: rgb(var(--surface-2));
+  --color-border: rgb(var(--border));
+  --color-border-strong: rgb(var(--border-strong));
+  --color-foreground: rgb(var(--foreground));
+  --color-fg-muted: rgb(var(--fg-muted));
+  --color-fg-subtle: rgb(var(--fg-subtle));
+  --color-fg-faint: rgb(var(--fg-faint));
+  --color-accent: rgb(var(--accent));
+  --color-accent-fg: rgb(var(--accent-fg));
+  --color-accent-bg: rgb(var(--accent-bg));
+  --color-success: rgb(var(--success));
+  --color-warning: rgb(var(--warning));
+  --color-danger: rgb(var(--danger));
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Menlo", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* tiny utilities matching kit patterns */
+.kit-card {
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+  border-radius: 12px;
+}
+
+.kit-input {
+  background: rgb(var(--background));
+  border: 1px solid rgb(var(--border));
+  color: rgb(var(--foreground));
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.kit-input:focus {
+  outline: none;
+  border-color: rgb(var(--accent));
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.12);
+}
+
+.kit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.kit-btn-primary {
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-fg));
+}
+.kit-btn-primary:hover { background: rgb(var(--accent) / 0.9); }
+.kit-btn-secondary {
+  background: rgb(var(--surface));
+  border-color: rgb(var(--border));
+  color: rgb(var(--foreground));
+}
+.kit-btn-secondary:hover { background: rgb(var(--surface-2)); }
+.kit-btn-ghost {
+  background: transparent;
+  color: rgb(var(--fg-muted));
+}
+.kit-btn-ghost:hover {
+  background: rgb(var(--surface));
+  color: rgb(var(--foreground));
 }
